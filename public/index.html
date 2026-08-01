@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DJ versioNé — Fábrica de Hits</title>
+<style>
+:root{--bg:#0c0d10;--card:#17191f;--line:#2a2e38;--text:#f7f7f8;--muted:#a9afbc;--accent:#f4c542}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{position:sticky;top:0;background:#0c0d10e8;backdrop-filter:blur(12px);padding:16px;border-bottom:1px solid var(--line);z-index:3}
+.brand{font-weight:900;font-size:20px}.brand span{color:var(--accent)} .sub{color:var(--muted);font-size:12px;margin-top:3px}
+main{max-width:760px;margin:auto;padding:16px 16px 100px}.progress{height:7px;background:#252831;border-radius:99px;overflow:hidden;margin:10px 0 0}.bar{height:100%;background:var(--accent);width:10%;transition:.25s}
+.step{display:none}.step.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+h1{font-size:25px;margin:6px 0} h2{font-size:17px;margin:20px 0 10px} label{display:block;margin:9px 0;color:#eef}
+select,input[type=text],input[type=number],textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #343945;background:#101218;color:white;font-size:16px}
+textarea{min-height:100px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{border:1px solid #343945;background:#101218;padding:11px;border-radius:12px}
+.choice input{margin-right:7px}.nav{position:fixed;bottom:0;left:0;right:0;background:#0c0d10ee;border-top:1px solid var(--line);padding:12px;display:flex;gap:10px;justify-content:center}
+button{border:0;border-radius:13px;padding:14px 18px;font-weight:800;font-size:15px}.back{background:#252831;color:white}.next,.create{background:var(--accent);color:#111}.create{width:100%;font-size:18px}
+.badge{display:inline-block;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:12px}
+pre{white-space:pre-wrap;background:#0d0f13;border:1px solid var(--line);padding:14px;border-radius:12px;color:#e9e9eb}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">DJ versioNé — <span>FÁBRICA DE HITS</span></div><div class="sub" id="stepLabel">Mode Studio · Étape 1/10</div><div class="progress"><div class="bar" id="bar"></div></div></header>
+<main>
+<form id="studio">
+
+<section class="step active">
+<h1>🎵 Que veux-tu créer ?</h1><div class="card">
+<select name="creation_type">
+<option>Nouvelle chanson complète</option><option>Transformer une idée en chanson</option><option>Transformer quelques phrases en chanson</option><option>Développer une chanson existante</option><option>Modifier/corriger une chanson existante</option><option>Créer seulement un refrain</option><option>Chanson qui raconte une histoire</option><option>Chanson humoristique</option><option>Chanson très répétitive</option><option>Chanson personnalisée</option>
+</select><h2>Mon idée / mes phrases</h2><textarea name="idea" placeholder="Ex. Je suis tellement focus..."></textarea></div>
+</section>
+
+<section class="step"><h1>🎯 À qui est destinée la chanson ?</h1><div class="card">
+<h2>Qui chante ?</h2><select name="singer"><option>Un homme</option><option>Une femme</option><option>Un groupe</option><option>Un enfant</option><option>Un artiste DJ versioNé</option><option>Moi-même</option><option>Autre</option></select>
+<h2>À qui ?</h2><select name="recipient"><option>À une femme</option><option>À un homme</option><option>À mon/ma partenaire</option><option>À mon mari / ma femme</option><option>À mon enfant</option><option>À ma famille</option><option>À un ami / une amie</option><option>À Dieu</option><option>À mes détracteurs</option><option>À moi-même</option><option>Au public</option><option>À une personne précise</option></select>
+<h2>Prénom / surnom (facultatif)</h2><input name="person" type="text">
+<h2>Point de vue</h2><select name="pov"><option>Je → Tu</option><option>Je parle de Il/Elle</option><option>Je parle de moi</option><option>Nous/On</option><option>Laisse le bot choisir</option></select></div></section>
+
+<section class="step"><h1>💬 Message & émotion</h1><div class="card">
+<h2>Thème</h2><select name="theme"><option>Amour</option><option>Rupture</option><option>Argent / Réussite</option><option>Motivation</option><option>Foi / Dieu</option><option>Famille</option><option>Fête</option><option>Humour</option><option>Vie / Rue</option><option>Objectifs / Ambition</option><option>Victoire</option><option>Séduction</option><option>Trahison / Jalousie</option><option>Histoire vécue</option><option>Autre</option></select>
+<h2>Message principal</h2><textarea name="message"></textarea><h2>Phrase obligatoire</h2><input name="mandatory" type="text">
+<h2>Émotion dominante</h2><select name="emotion"><option>Joyeuse</option><option>Triste</option><option>Romantique</option><option>Puissante</option><option>Calme</option><option>Sûre de soi</option><option>Émouvante</option><option>Drôle</option><option>Spirituelle</option><option>Mystérieuse</option><option>Motivante</option><option>Festive</option></select>
+<h2>Liberté du bot</h2><select name="freedom"><option>Strict</option><option>Équilibré</option><option>Créatif</option><option>Très créatif</option></select></div></section>
+
+<section class="step"><h1>✍️ Style d’écriture</h1><div class="card">
+<h2>Langue</h2><select name="language"><option>Français</option><option>Espagnol</option><option>Anglais</option><option>Pidgin English</option><option>Camfranglais</option><option>Autre</option></select>
+<h2>Style</h2><select name="writing"><option>Très simple et direct</option><option>Informel / quotidien</option><option>Populaire</option><option>Élégant</option><option>Poétique léger</option><option>Très poétique</option><option>Profond / réfléchi</option><option>Sage / conseil</option><option>Rue / urbain</option><option>Africain moderne</option><option>Humoristique</option><option>Romantique</option><option>Spirituel</option></select>
+<h2>Longueur des phrases</h2><select name="sentence"><option>Très courtes</option><option>Courtes</option><option>Moyennes</option><option>Longues</option><option>Mélangées</option></select>
+<h2>Répétition</h2><select name="repetition"><option>Très peu</option><option>Normale</option><option>Répétitive</option><option>Très répétitive</option><option>Hypnotique</option></select>
+<h2>À éviter</h2><textarea name="lyrics_avoid" placeholder="Ex. mots compliqués, longues phrases..."></textarea></div></section>
+
+<section class="step"><h1>🎹 Univers musical</h1><div class="card">
+<h2>Genre principal</h2><select name="genre"><option>Amapiano</option><option>Afrobeat</option><option>Afropop</option><option>Makossa</option><option>Bikutsi</option><option>Coupé-décalé</option><option>Ndombolo</option><option>R&B</option><option>Reggaetón</option><option>Bachata</option><option>Cumbia</option><option>Hip-hop</option><option>Rap</option><option>Trap</option><option>Gospel</option><option>Soul</option><option>Pop</option><option>Dance / électro</option><option>Piano-voix</option><option>Acoustique</option><option>Autre</option></select>
+<h2>Influence secondaire</h2><input name="secondary_style" type="text"><h2>Tempo / BPM</h2><input name="bpm" type="text" placeholder="Ex. modéré ou 112 BPM">
+<h2>Ambiance / effet</h2><input name="music_effect" type="text" placeholder="Ex. dansant, élégant, hypnotique">
+<h2>Instruments</h2><input name="instruments" type="text" placeholder="Ex. log drums, piano, pads...">
+<h2>Évolution instrumentale</h2><select name="evolution"><option>Stable</option><option>Variations entre refrains</option><option>Progressive</option><option>Breaks instrumentaux</option><option>Montées + drops</option><option>Paroles répétitives, instrumental évolutif</option></select></div></section>
+
+<section class="step"><h1>🎤 Voix & interprétation</h1><div class="card">
+<h2>Voix</h2><select name="voice_gender"><option>Homme</option><option>Femme</option><option>Duo homme/femme</option><option>Groupe</option><option>Artiste DJ versioNé</option><option>Nouvelle voix</option></select>
+<h2>Nom artiste / voix</h2><input name="artist" type="text"><h2>Registre</h2><select name="register"><option>Très grave</option><option>Grave</option><option>Grave-médium</option><option>Médium</option><option>Médium-aigu</option><option>Aigu</option></select>
+<h2>Texture</h2><input name="texture" type="text" placeholder="Ex. chaude, profonde, naturelle">
+<h2>Interprétation</h2><input name="delivery" type="text" placeholder="Ex. calme, sûre d’elle, parlée-chantée">
+<h2>Réverbération</h2><select name="reverb"><option>Aucune</option><option>Faible</option><option>Modérée</option><option>Forte</option></select>
+<h2>Interdictions vocales</h2><textarea name="voice_avoid" placeholder="Ex. pas de cris, pas de falsetto..."></textarea></div></section>
+
+<section class="step"><h1>🏗️ Structure & durée</h1><div class="card">
+<h2>Durée</h2><select name="duration"><option>2:00</option><option>2:30</option><option>3:00</option><option selected>3:30</option><option>4:00</option><option>5:00</option><option>6:00</option><option>10:00</option><option>Personnalisée</option></select>
+<h2>Mode</h2><select name="structure_mode"><option>Automatique</option><option>Personnalisé</option><option>Hybride</option></select>
+<h2>Structure souhaitée</h2><input name="structure" type="text" placeholder="Intro → Couplet → Refrain...">
+<h2>Nombre de refrains</h2><input name="choruses" type="number" min="1" value="3">
+<h2>Répétitions dans le refrain</h2><input name="chorus_reps" type="number" min="1" value="1">
+<h2>Hook</h2><input name="hook" type="text"></div></section>
+
+<section class="step"><h1>🎨 Direction artistique</h1><div class="card">
+<h2>Univers</h2><input name="universe" type="text" placeholder="Ex. africain moderne, international, luxe">
+<h2>Public visé</h2><input name="audience" type="text" placeholder="Ex. Afrique francophone + diaspora">
+<h2>Contexte d’écoute</h2><input name="context" type="text" placeholder="Ex. voiture, club, TikTok">
+<h2>Référence facultative</h2><input name="reference" type="text" placeholder="Titre / artiste + ce qui te plaît">
+<h2>Objectif</h2><select name="objective"><option>Simple création</option><option>Sortie officielle</option><option>Single important</option><option>Album / EP</option><option>Réseaux sociaux</option><option>Recherche d’un hit</option><option>Faire danser</option><option>Faire passer un message</option><option>Chanson personnalisée</option><option>Bande-son vidéo</option></select>
+<h2>Niveau d’ambition</h2><select name="ambition"><option>Démo rapide</option><option>Bonne chanson</option><option>Qualité professionnelle</option><option>Potentiel commercial fort</option><option>On cherche un HIT</option></select></div></section>
+
+<section class="step"><h1>🤖 Paramètres IA</h1><div class="card">
+<h2>Plateforme</h2><select name="platform"><option>Suno</option><option>Udio</option><option>Paroles seulement</option><option>Le bot prépare tout</option></select>
+<h2>Sortie</h2><select name="output"><option>PACK COMPLET</option><option>Paroles complètes</option><option>Paroles + prompt musical</option><option>Prompt seulement</option></select>
+<h2>Langue du prompt technique</h2><select name="prompt_language"><option>Anglais</option><option>Français</option><option>Espagnol</option><option>Automatique</option></select>
+<h2>Mode producteur</h2><select name="producer"><option>Ne change rien sans moi</option><option>Propose les améliorations</option><option>Améliore les détails secondaires</option><option>Mode Producteur</option></select></div></section>
+
+<section class="step"><h1>🔥 Résumé & création</h1>
+<div class="card"><span class="badge">Version 2 · génération IA</span><h2>Résumé du projet</h2><pre id="summary"></pre>
+<button class="create" type="button" id="createBtn">🔥 CRÉER MA CHANSON AVEC L’IA</button>
+<h2>Prompt généré</h2><pre id="prompt">Appuie sur le bouton pour générer ton brief complet.</pre>
+<button type="button" class="back" id="copyBtn">📋 Copier le prompt</button>
+</div></section>
+
+</form></main>
+<div class="nav"><button type="button" class="back" id="back">← Retour</button><button type="button" class="next" id="next">Continuer →</button></div>
+<script>
+const steps=[...document.querySelectorAll('.step')], form=document.getElementById('studio'); let i=0;
+function data(){return Object.fromEntries(new FormData(form).entries())}
+function render(){
+ steps.forEach((s,n)=>s.classList.toggle('active',n===i));
+ document.getElementById('stepLabel').textContent=`Mode Studio · Étape ${i+1}/10`;
+ document.getElementById('bar').style.width=((i+1)*10)+'%';
+ document.getElementById('back').style.visibility=i===0?'hidden':'visible';
+ document.getElementById('next').style.display=i===9?'none':'inline-block';
+ if(i===9){let d=data();document.getElementById('summary').textContent=
+`🎵 ${d.creation_type}
+🎯 ${d.theme} · ${d.emotion}
+👤 ${d.singer} → ${d.recipient} · ${d.pov}
+✍️ ${d.language} · ${d.writing} · ${d.repetition}
+🎹 ${d.genre}${d.secondary_style?' + '+d.secondary_style:''} · ${d.bpm||'tempo à définir'}
+🎤 ${d.voice_gender} · ${d.register}${d.artist?' · '+d.artist:''}
+🏗️ ${d.duration} · ${d.choruses} refrains
+🎨 ${d.objective} · ${d.ambition}
+🤖 ${d.platform} · ${d.output}`;}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('next').onclick=()=>{if(i<9){i++;render()}};
+document.getElementById('back').onclick=()=>{if(i>0){i--;render()}};
+document.getElementById('createBtn').onclick=async()=>{
+ let d=data();
+ const btn=document.getElementById('createBtn'), box=document.getElementById('prompt');
+ btn.disabled=true; btn.textContent='⏳ Création en cours...'; box.textContent='Le producteur IA travaille sur ta chanson...';
+ try{
+   const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+   const j=await r.json();
+   if(!r.ok) throw new Error(j.error||'Erreur serveur');
+   box.textContent=j.result;
+ }catch(e){box.textContent='❌ '+e.message+'\n\nVérifie que le serveur est lancé et que OPENAI_API_KEY est configurée.'}
+ finally{btn.disabled=false;btn.textContent='🔥 CRÉER MA CHANSON AVEC L’IA'}
+};
+document.getElementById('copyBtn').onclick=async()=>{await navigator.clipboard.writeText(document.getElementById('prompt').textContent);document.getElementById('copyBtn').textContent='✅ Copié';setTimeout(()=>document.getElementById('copyBtn').textContent='📋 Copier le prompt',1200)};
+try{let saved=JSON.parse(localStorage.getItem('djv_studio')||'{}');for(let [k,v] of Object.entries(saved)){let e=form.elements[k];if(e)e.value=v}}catch(e){}
+render();
+</script>
+</body></html>
